@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Weather dashboard · SkyCast{% endblock %}
+{% block head %}<meta name="description" content="Live weather and five-day forecasts with SkyCast.">{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✦</span> skycast</a>
+    <div class="top-actions"><span class="welcome">Hi, {{ name.split(' ')[0] }}</span><a class="logout-link" href="{{ url_for('logout') }}">Sign out <span>↗</span></a></div>
+  </header>
+  <main class="dashboard-main">
+    <section class="hero-heading"><div><span class="eyebrow">YOUR PERSONAL WEATHER SPACE</span><h1>Look outside.<br><em>Know what's ahead.</em></h1><p>Find the forecast for any city around the world.</p></div><div class="date-pill"><span class="live-dot"></span> LIVE WEATHER</div></section>
+    <form class="search-bar" id="searchForm"><span class="search-icon">⌕</span><input id="cityInput" type="text" placeholder="Search a city… e.g. Chennai, London, Tokyo" autocomplete="off" maxlength="80" aria-label="City name"><button type="submit">Search <span>→</span></button></form>
+    <p class="error-message" id="errorMessage" role="alert"></p>
+    <section id="weatherContent" class="weather-content hidden">
+      <div class="current-card">
+        <div class="current-top"><div><span class="eyebrow" id="currentLabel">CURRENT WEATHER</span><h2 id="cityName">—</h2><p id="currentDate" class="muted">—</p></div><span class="weather-icon" id="currentIcon">☀</span></div>
+        <div class="current-bottom"><div class="temperature"><span id="temperature">--</span><sup>°C</sup></div><div class="condition-block"><strong id="condition">—</strong><span id="feelsLike">Feels like —°</span></div><div class="weather-stats"><div><span>💧</span><small>Humidity</small><strong id="humidity">—%</strong></div><div><span>💨</span><small>Wind</small><strong id="wind">— km/h</strong></div></div></div>
+      </div>
+      <div class="forecast-heading"><div><span class="eyebrow">PLAN AHEAD</span><h2>Next 5 days</h2></div><span class="muted">Daily outlook</span></div>
+      <div class="forecast-grid" id="forecastGrid"></div>
+    </section>
+    <section class="empty-state" id="emptyState"><div class="empty-orbit"><span>☀</span></div><h2>Where to next?</h2><p>Search for a city to see its live conditions<br>and your five-day forecast.</p><div class="suggestions"><button data-city="Chennai">Chennai</button><button data-city="London">London</button><button data-city="Tokyo">Tokyo</button></div></section>
+    <section class="history-section"><div class="history-title"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h3>Recent searches</h3></div><span class="history-caption">Saved to your account</span></div>
+      <div class="history-list">{% for item in history %}<button class="history-chip" data-city="{{ item.city }}"><span>◷</span>{{ item.city }}<b>↗</b></button>{% else %}<p class="muted history-empty">Your searched cities will appear here.</p>{% endfor %}</div>
+    </section>
+    <footer class="footer"><span>✦ skycast</span><span>Weather data by Open-Meteo · Made for curious minds</span></footer>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/weather.js') }}"></script>{% endblock %}

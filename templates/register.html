@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Create account · SkyCast{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="auth-showcase">
+    <a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">✦</span> skycast</a>
+    <div class="showcase-copy"><span class="eyebrow">A FRESH PERSPECTIVE</span><h1>Make room for<br><em>better days.</em></h1><p>Save your searches and keep the forecast close, wherever you go.</p><div class="showcase-weather"><span class="sun-symbol">☼</span><div><strong>5 days</strong><small>Plan ahead with confidence</small></div><span class="showcase-city">LIVE FORECASTS</span></div></div>
+    <span class="showcase-foot">Your everyday weather companion.</span>
+  </section>
+  <section class="auth-panel"><div class="auth-card">
+    <div class="mobile-brand brand"><span class="brand-mark">✦</span> skycast</div>
+    <span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p class="muted">A few details and you're good to go.</p>
+    <form method="POST" class="auth-form">
+      <label>Your name<input type="text" name="name" placeholder="Your name" required maxlength="80" autocomplete="name"></label>
+      <label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password"></label>
+      <button class="primary-btn" type="submit">Create account <span>→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    <p class="tiny-note">Your password is securely hashed before it is stored.</p>
+  </div></section>
+</main>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Welcome back · SkyCast{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="auth-showcase">
+    <a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">✦</span> skycast</a>
+    <div class="showcase-copy">
+      <span class="eyebrow">YOUR WORLD, AT A GLANCE</span>
+      <h1>Every forecast.<br><em>A little clearer.</em></h1>
+      <p>Thoughtful weather insights for wherever the day takes you.</p>
+      <div class="showcase-weather"><span class="sun-symbol">☀</span><div><strong>24°</strong><small>Clear skies, good vibes</small></div><span class="showcase-city">CHENNAI · INDIA</span></div>
+    </div>
+    <span class="showcase-foot">A calmer way to check the weather.</span>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="mobile-brand brand"><span class="brand-mark">✦</span> skycast</div>
+      <span class="eyebrow">WELCOME BACK</span><h2>Sign in to SkyCast</h2>
+      <p class="muted">Your forecast is just a moment away.</p>
+      <form method="POST" class="auth-form">
+        <label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label>
+        <button class="primary-btn" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="auth-switch">New to SkyCast? <a href="{{ url_for('register') }}">Create an account</a></p>
+      <p class="tiny-note">Your account keeps your recent city searches saved.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}
